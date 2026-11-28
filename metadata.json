@@ -1,0 +1,6 @@
+{
+  "name": "VerdictAI",
+  "description": "Rapid structured idea, product, and architecture evaluation workspace built for Arbiter Hacks V1.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
