@@ -14,9 +14,11 @@ export const DecisionRadar: React.FC<DecisionRadarProps> = ({
   secondaryScores,
   secondaryLabel = 'Comparison',
 }) => {
-  const size = 236;
-  const center = size / 2;
-  const maxRadius = 74;
+  const width = 300;
+  const height = 248;
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const maxRadius = 66;
 
   // 4 orthogonal axes: Top (Clarity), Right (Feasibility), Bottom (Impact), Left (Risk Control = 100 - risk)
   const axes = [
@@ -37,8 +39,8 @@ export const DecisionRadar: React.FC<DecisionRadarProps> = ({
     values
       .map((val, idx) => {
         const radius = (Math.max(8, Math.min(100, val)) / 100) * maxRadius;
-        const x = center + Math.cos(axes[idx].angle) * radius;
-        const y = center + Math.sin(axes[idx].angle) * radius;
+        const x = centerX + Math.cos(axes[idx].angle) * radius;
+        const y = centerY + Math.sin(axes[idx].angle) * radius;
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       })
       .join(' ');
@@ -51,10 +53,10 @@ export const DecisionRadar: React.FC<DecisionRadarProps> = ({
   const rings = [25, 50, 75, 100];
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center w-full max-w-[300px]">
       <svg
-        viewBox={`0 0 ${size} ${size}`}
-        className="w-full max-w-[236px] h-auto overflow-visible"
+        viewBox={`0 0 ${width} ${height}`}
+        className="w-full h-auto"
         role="img"
         aria-label="Four-axis decision footprint chart showing Clarity, Feasibility, Impact, and Risk Safety"
       >
@@ -62,7 +64,7 @@ export const DecisionRadar: React.FC<DecisionRadarProps> = ({
         {rings.map((ring) => {
           const r = (ring / 100) * maxRadius;
           const pts = axes
-            .map((ax) => `${(center + Math.cos(ax.angle) * r).toFixed(1)},${(center + Math.sin(ax.angle) * r).toFixed(1)}`)
+            .map((ax) => `${(centerX + Math.cos(ax.angle) * r).toFixed(1)},${(centerY + Math.sin(ax.angle) * r).toFixed(1)}`)
             .join(' ');
           return (
             <polygon
@@ -79,10 +81,10 @@ export const DecisionRadar: React.FC<DecisionRadarProps> = ({
         {axes.map((ax) => (
           <line
             key={ax.key}
-            x1={center}
-            y1={center}
-            x2={center + Math.cos(ax.angle) * maxRadius}
-            y2={center + Math.sin(ax.angle) * maxRadius}
+            x1={centerX}
+            y1={centerY}
+            x2={centerX + Math.cos(ax.angle) * maxRadius}
+            y2={centerY + Math.sin(ax.angle) * maxRadius}
             className="stroke-slate-200 dark:stroke-slate-800"
             strokeWidth="1"
           />
@@ -108,8 +110,8 @@ export const DecisionRadar: React.FC<DecisionRadarProps> = ({
         {/* Vertex dots */}
         {primaryValues.map((val, idx) => {
           const radius = (Math.max(8, Math.min(100, val)) / 100) * maxRadius;
-          const x = center + Math.cos(axes[idx].angle) * radius;
-          const y = center + Math.sin(axes[idx].angle) * radius;
+          const x = centerX + Math.cos(axes[idx].angle) * radius;
+          const y = centerY + Math.sin(axes[idx].angle) * radius;
           return (
             <circle
               key={axes[idx].key}
@@ -124,12 +126,12 @@ export const DecisionRadar: React.FC<DecisionRadarProps> = ({
 
         {/* Axis labels with tabular numerals */}
         {axes.map((ax, idx) => {
-          const labelOffset = maxRadius + 20;
-          const x = center + Math.cos(ax.angle) * labelOffset;
-          const y = center + Math.sin(ax.angle) * labelOffset;
+          const labelOffset = maxRadius + 16;
+          const x = centerX + Math.cos(ax.angle) * labelOffset;
+          const y = centerY + Math.sin(ax.angle) * labelOffset;
           const textAnchor =
             ax.angle === 0 ? 'start' : ax.angle === Math.PI ? 'end' : 'middle';
-          const dy = ax.angle === -Math.PI / 2 ? -2 : ax.angle === Math.PI / 2 ? 10 : 4;
+          const dy = ax.angle === -Math.PI / 2 ? -14 : ax.angle === Math.PI / 2 ? 6 : 0;
 
           return (
             <g key={`label-${ax.key}`}>

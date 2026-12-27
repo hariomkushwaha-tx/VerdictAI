@@ -317,7 +317,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col">
+    <div id="top" className="min-h-screen w-full overflow-x-clip flex flex-col">
       <Header
         onStartDemo={handleStartDemo}
         onOpenHistory={() => setIsHistoryOpen(true)}
@@ -345,8 +345,8 @@ export default function App() {
           </div>
 
           {/* Workspace Toolbar */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <span className="text-xs text-slate-500 dark:text-slate-400 mr-1">
+          <div className="flex flex-wrap items-center gap-2.5 min-w-0 lg:shrink-0">
+            <span className="w-full sm:w-auto text-xs text-slate-500 dark:text-slate-400 sm:mr-1">
               {geminiConfigured ? 'Engine: Gemini Live + Local Fallback' : 'Engine: Deterministic Heuristic'}
             </span>
 
@@ -395,8 +395,8 @@ export default function App() {
         </section>
 
         {/* Primary Asymmetric 2-Column Workspace */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          <div className="min-w-0 w-full lg:col-span-5 lg:sticky lg:top-24">
             <InputStudio
               input={input}
               onChange={(next) => {
@@ -411,7 +411,7 @@ export default function App() {
             />
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 w-full lg:col-span-7">
             <VerdictDashboard
               baseReport={activeReport}
               report={displayedReport}
@@ -441,7 +441,7 @@ export default function App() {
             <span aria-hidden="true" className="mx-1.5">·</span>
             Arbiter Hacks V1 (Open Innovation)
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
               href="#top"
               className="hover:text-slate-900 dark:hover:text-slate-100 transition-colors"

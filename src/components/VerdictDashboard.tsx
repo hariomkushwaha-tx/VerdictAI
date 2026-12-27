@@ -290,18 +290,18 @@ export const VerdictDashboard: React.FC<VerdictDashboardProps> = ({
     <section
       id="verdict-dashboard"
       aria-label="Structured Verdict Dashboard"
-      className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-200 dark:divide-slate-800"
+      className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-200 dark:divide-slate-800 min-w-0 w-full overflow-hidden"
     >
       {/* Optional transparent fallback notice */}
       {fallbackNotice && (
-        <div className="px-6 py-3 bg-amber-50/80 dark:bg-amber-950/30 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2 rounded-t-xl">
+        <div className="px-4 sm:px-6 py-3 bg-amber-50/80 dark:bg-amber-950/30 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2 rounded-t-xl">
           <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{fallbackNotice}</span>
         </div>
       )}
 
       {/* 1. Verdict Header & Overall Readiness Score */}
-      <div className="p-6 sm:p-8">
+      <div className="p-4 sm:p-8 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-3">
@@ -381,7 +381,7 @@ export const VerdictDashboard: React.FC<VerdictDashboardProps> = ({
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               {canCompare && (
                 <button
                   type="button"
@@ -450,7 +450,7 @@ export const VerdictDashboard: React.FC<VerdictDashboardProps> = ({
       </div>
 
       {/* 2. Interactive What-If Scenario Simulator */}
-      <div className="px-6 sm:px-8 py-5 bg-slate-50/60 dark:bg-[#0B0F17]/50">
+      <div className="px-4 sm:px-8 py-5 bg-slate-50/60 dark:bg-[#0B0F17]/50 min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
@@ -491,7 +491,7 @@ export const VerdictDashboard: React.FC<VerdictDashboardProps> = ({
       </div>
 
       {/* 3. Dimension Breakdown + 4-Axis Radar Footprint */}
-      <div className="p-6 sm:p-8">
+      <div className="p-4 sm:p-8 min-w-0">
         <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50 mb-5">
           Dimension Breakdown &amp; Decision Footprint
         </h3>
@@ -537,7 +537,7 @@ export const VerdictDashboard: React.FC<VerdictDashboardProps> = ({
       </div>
 
       {/* 4. Key Blind Spots & Risks (with Interactive Mitigation Simulation) */}
-      <div className="p-6 sm:p-8">
+      <div className="p-4 sm:p-8 min-w-0">
         <div className="flex items-baseline justify-between gap-4 mb-4">
           <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50">
             Key Blind Spots &amp; Risks
@@ -595,20 +595,20 @@ export const VerdictDashboard: React.FC<VerdictDashboardProps> = ({
       </div>
 
       {/* 5. Trade-Off Matrix */}
-      <div id="tradeoff-matrix" className="p-6 sm:p-8">
+      <div id="tradeoff-matrix" className="p-4 sm:p-8 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
           <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50">
             Trade-Off Matrix
           </h3>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-slate-500 dark:text-slate-400 break-words">
             Option A: {report.tradeOffOptionATitle}
             <span aria-hidden="true" className="mx-1.5">vs.</span>
             Option B: {report.tradeOffOptionBTitle}
           </span>
         </div>
 
-        <div className="overflow-x-auto -mx-2 px-2">
-          <table className="w-full text-left border-collapse min-w-[560px]">
+        <div className="w-full max-w-full overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[520px]">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <th className="py-2.5 pr-4 w-[18%]">Dimension</th>
@@ -643,7 +643,7 @@ export const VerdictDashboard: React.FC<VerdictDashboardProps> = ({
       </div>
 
       {/* 6. Actionable Next Steps Checklist */}
-      <div id="action-plan" className="p-6 sm:p-8">
+      <div id="action-plan" className="p-4 sm:p-8 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50">

@@ -45,10 +45,10 @@ export const InputStudio: React.FC<InputStudioProps> = ({
     <section
       id="studio"
       aria-labelledby="studio-heading"
-      className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-7"
+      className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-7 min-w-0 w-full"
     >
       <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
-        <div>
+        <div className="min-w-0">
           <h2
             id="studio-heading"
             className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50"
@@ -213,7 +213,7 @@ export const InputStudio: React.FC<InputStudioProps> = ({
       </div>
 
       {/* Primary Submit Action */}
-      <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+      <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-slate-500 dark:text-slate-400">
           {input.prompt.trim().length < 8
             ? 'Enter at least 8 characters'
